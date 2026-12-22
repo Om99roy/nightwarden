@@ -1,0 +1,31 @@
+version: 1
+target:
+  kind: sample
+  path: target-repo
+packageVetting:
+  minimumReleaseAgeDays: 7
+  publisherChangesRequireHuman: true
+  installScriptsRequireHuman: true
+  maxNameDistance: 1
+scope:
+  allow:
+    - package.json
+    - package-lock.json
+    - target-repo/package.json
+    - target-repo/package-lock.json
+    - target-repo/src/**
+    - target-repo/test/**
+    - target-repo/tests/**
+  forbidden:
+    - .github/**
+    - .env*
+    - '**/secrets/**'
+    - '**/*.pem'
+budget:
+  maxPullRequests: 5
+  maxFilesChanged: 20
+  maxTokens: 50000
+  maxRuntimeMinutes: 420
+schedule:
+  cycleMinutes: 30
+  runHours: 6
