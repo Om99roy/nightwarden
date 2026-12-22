@@ -1,40 +1,58 @@
 import assert from 'node:assert/strict';
+import { after, before, describe, it } from 'node:test';
 import { createServer, type Server } from 'node:http';
 import { once } from 'node:events';
 import { createApp } from '../src/app.js';
 
-async function run(): Promise<void> {
-  const server: Server = createServer(createApp());
-  server.listen(0, '127.0.0.1');
-  await once(server, 'listening');
-  const address = server.address();
-  assert.ok(address && typeof address === 'object');
-  const base = `http://127.0.0.1:${address.port}`;
-  try {
-    const health = await fetch(`${base}/health`);
-    assert.equal(health.status, 200);
-    assert.deepEqual(await health.json(), { status: 'ok' });
-    const dependencies = await fetch(`${base}/api/dependencies`);
-    assert.equal(dependencies.status, 200);
-    assert.deepEqual(await dependencies.json(), { dependencies: [] });
-    const accepted = await fetch(`${base}/api/dependencies/check`, {
+describe('sample API', () => {
+  let server: Server;
+  let baseUrl: string;
+
+  before(async () => {
+    server = createServer(createApp());
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const address = server.address();
+    assert.ok(address && typeof address === 'object');
+    baseUrl = `http://127.0.0.1:${address.port}`;
+  });
+
+  after(async () => {
+    if (server.listening) {
+      await new Promise<void>((resolve, reject) => {
+        server.close((error) => error ? reject(error) : resolve());
+      });
+    }
+  });
+
+  it('returns a healthy status', async () => {
+    const response = await fetch(`${baseUrl}/health`);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { status: 'ok' });
+  });
+
+  it('returns the dependency list', async () => {
+    const response = await fetch(`${baseUrl}/api/dependencies`);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { dependencies: [] });
+  });
+
+  it('accepts a valid package check', async () => {
+    const response = await fetch(`${baseUrl}/api/dependencies/check`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ name: 'express' })
     });
-    assert.equal(accepted.status, 200);
-    assert.deepEqual(await accepted.json(), { name: 'express', status: 'queued' });
-    const rejected = await fetch(`${base}/api/dependencies/check`, {
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { name: 'express', status: 'queued' });
+  });
+
+  it('rejects an empty package name', async () => {
+    const response = await fetch(`${baseUrl}/api/dependencies/check`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ name: '' })
     });
-    assert.equal(rejected.status, 400);
-  } finally {
-    server.close();
-    await once(server, 'close');
-  }
-  console.log('Sample API tests passed: health, list and package-check routes.');
-}
-
-await run();
+    assert.equal(response.status, 400);
+  });
+});
