@@ -5,8 +5,8 @@
   "type": "module",
   "description": "A least-privilege overnight dependency maintenance crew",
   "scripts": {
-    "build": "tsc --noEmit",
-    "test": "tsc --outDir dist && node dist/tests/guards.test.js",
+    "build": "tsc --noEmit && npm --prefix target-repo run build",
+    "test": "tsc --outDir dist && node dist/tests/guards.test.js && npm --prefix target-repo test",
     "start": "tsx src/cli.ts",
     "start:night": "tsx src/cli.ts start",
     "pull-the-plug": "tsx src/cli.ts pull-the-plug",
