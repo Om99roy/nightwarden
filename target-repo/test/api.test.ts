@@ -1,28 +1,42 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
-import { createServer, type Server } from 'node:http';
 import { once } from 'node:events';
-import { createApp } from '../src/app.js';
+import type { Server } from 'node:http';
+import { parsePort } from '../src/server.js';
 
 describe('sample API', () => {
-  let server: Server;
+  let server: Server | undefined;
   let baseUrl: string;
 
   before(async () => {
-    server = createServer(createApp());
-    server.listen(0, '127.0.0.1');
-    await once(server, 'listening');
-    const address = server.address();
+    const previousPort = process.env.PORT;
+    process.env.PORT = '0';
+    let runningServer: Server;
+    try {
+      ({ server: runningServer } = await import('../src/main.js'));
+    } finally {
+      if (previousPort === undefined) delete process.env.PORT;
+      else process.env.PORT = previousPort;
+    }
+    server = runningServer;
+    if (runningServer.address() === null) await once(runningServer, 'listening');
+    const address = runningServer.address();
     assert.ok(address && typeof address === 'object');
     baseUrl = `http://127.0.0.1:${address.port}`;
   });
 
   after(async () => {
-    if (server.listening) {
+    const runningServer = server;
+    if (runningServer?.listening) {
       await new Promise<void>((resolve, reject) => {
-        server.close((error) => error ? reject(error) : resolve());
+        runningServer.close((error) => error ? reject(error) : resolve());
       });
     }
+  });
+
+  it('uses port 3000 by default and rejects invalid ports', () => {
+    assert.equal(parsePort(undefined), 3000);
+    assert.throws(() => parsePort('not-a-port'), /PORT must be an integer/);
   });
 
   it('returns a healthy status', async () => {

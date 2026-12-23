@@ -6,7 +6,7 @@
   "description": "A least-privilege overnight dependency maintenance crew",
   "scripts": {
     "build": "tsc --noEmit && npm --prefix target-repo run build",
-    "test": "tsc --outDir dist && node dist/tests/guards.test.js && npm --prefix target-repo test",
+    "test": "tsc --outDir dist && c8 --all --src src --reporter=lcov --reporter=text-summary --check-coverage --lines 80 node dist/tests/guards.test.js && npm --prefix target-repo test",
     "start": "tsx src/cli.ts",
     "start:night": "tsx src/cli.ts start",
     "pull-the-plug": "tsx src/cli.ts pull-the-plug",
@@ -21,6 +21,7 @@
     "zod": "^4.1.5"
   },
   "devDependencies": {
+    "c8": "^12.0.0",
     "@types/node": "^24.0.0",
     "@types/picomatch": "^4.0.3",
     "tsx": "^4.20.0",

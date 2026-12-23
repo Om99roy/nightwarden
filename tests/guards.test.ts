@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { checkBudget } from '../src/guards/budget.js';
 import { checkDiffScope } from '../src/guards/diff-scope.js';
 import { loadPolicy, validatePolicy } from '../src/guards/policy.js';
-import { isKillSwitchActive } from '../src/guards/killswitch.js';
+import { assertSafePoint, isKillSwitchActive } from '../src/guards/killswitch.js';
 
 async function run(): Promise<void> {
   const policy = await loadPolicy();
@@ -25,8 +25,11 @@ async function run(): Promise<void> {
   const stopPath = join(directory, 'STOP');
   try {
     assert.equal(await isKillSwitchActive(stopPath), false);
+    await assertSafePoint(stopPath);
     await writeFile(stopPath, 'stop');
     assert.equal(await isKillSwitchActive(stopPath), true);
+    await assert.rejects(assertSafePoint(stopPath), /STOP file detected/);
+    await assert.rejects(isKillSwitchActive('\0'));
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
