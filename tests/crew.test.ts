@@ -3,10 +3,10 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { isAbsolute, join } from 'node:path';
 import { describe, it } from 'node:test';
 import { scoutDependencies } from '../src/agents/scout.js';
-import { ensureCleanWorktree, fixApprovedPackage, type FixerAdapters } from '../src/agents/fixer.js';
+import { ensureCleanWorktree, fixApprovedPackage, gitExecutablePath, validateGitExecutablePath, type FixerAdapters } from '../src/agents/fixer.js';
 import { gatekeeperReview } from '../src/agents/gatekeeper.js';
 import { formatMorningReport, writeMorningReport } from '../src/agents/reporter.js';
 import type { FixerHandoff, PackageCandidate, ScoutHandoff } from '../src/agents/contracts.js';
@@ -96,6 +96,18 @@ describe('package vetting and Scout', () => {
 });
 
 describe('Fixer isolation', () => {
+  it('uses a fixed absolute Git executable and fails closed for invalid paths', async () => withTemp(async (root) => {
+    const expected = process.platform === 'win32' ? 'C:\\Program Files\\Git\\cmd\\git.exe' : '/usr/bin/git';
+    const executable = gitExecutablePath();
+    assert.equal(executable, expected);
+    assert.equal(isAbsolute(executable), true);
+    assert.throws(() => validateGitExecutablePath('git'), /must be absolute/);
+    assert.throws(() => validateGitExecutablePath(join(root, 'missing-git')), /not found at the configured path/);
+    const directory = join(root, 'not-an-executable');
+    await mkdir(directory);
+    assert.throws(() => validateGitExecutablePath(directory), /does not refer to a file/);
+  }));
+
   it('updates only the approved package in a worktree and hides token environment variables', async () => withTemp(async (root) => {
     const oldToken = process.env.GITHUB_TOKEN;
     const oldPath = process.env.PATH;
@@ -170,6 +182,31 @@ describe('Fixer isolation', () => {
       async install() { await writeFile(join(root, 'STOP'), 'stop'); }, async test() { throw new Error('test must not run after STOP'); }, async changedPaths() { return []; }
     };
     assert.equal((await fixApprovedPackage(root, 'cycle-5', approved, ['safe-lib'], stoppedAdapters)).status, 'stopped');
+  }));
+
+  it('refuses a worktree registered to another repository', async () => withTemp(async (root) => {
+    await mkdir(join(root, 'target-repo'), { recursive: true });
+    await writeFile(join(root, 'target-repo', 'package.json'), JSON.stringify({ dependencies: {} }));
+    execFileSync('git', ['init', '--quiet'], { cwd: root, stdio: 'ignore' });
+    execFileSync('git', ['config', 'user.name', 'Nightwarden Test'], { cwd: root, stdio: 'ignore' });
+    execFileSync('git', ['config', 'user.email', 'nightwarden-test@example.invalid'], { cwd: root, stdio: 'ignore' });
+    execFileSync('git', ['add', 'target-repo/package.json'], { cwd: root, stdio: 'ignore' });
+    execFileSync('git', ['commit', '--quiet', '-m', 'baseline'], { cwd: root, stdio: 'ignore' });
+
+    const foreignRepository = join(root, 'foreign-repository');
+    const foreignFile = join(foreignRepository, 'package.json');
+    await mkdir(foreignRepository, { recursive: true });
+    await writeFile(foreignFile, JSON.stringify({ dependencies: {} }));
+    execFileSync('git', ['init', '--quiet'], { cwd: foreignRepository, stdio: 'ignore' });
+    execFileSync('git', ['config', 'user.name', 'Nightwarden Test'], { cwd: foreignRepository, stdio: 'ignore' });
+    execFileSync('git', ['config', 'user.email', 'nightwarden-test@example.invalid'], { cwd: foreignRepository, stdio: 'ignore' });
+    execFileSync('git', ['add', 'package.json'], { cwd: foreignRepository, stdio: 'ignore' });
+    execFileSync('git', ['commit', '--quiet', '-m', 'foreign baseline'], { cwd: foreignRepository, stdio: 'ignore' });
+
+    const worktree = join(root, 'worktrees', 'foreign-cycle');
+    await mkdir(join(root, 'worktrees'), { recursive: true });
+    execFileSync('git', ['worktree', 'add', '--detach', worktree, 'HEAD'], { cwd: foreignRepository, stdio: 'ignore' });
+    assert.throws(() => ensureCleanWorktree(worktree, root), /not registered to this Nightwarden repository/);
   }));
 
   it('resets a reused worktree to the current repo commit and removes stale files', async () => withTemp(async (root) => {

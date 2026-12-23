@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, realpathSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import type { FixerHandoff, PackageCandidate } from './contracts.js';
@@ -8,18 +8,34 @@ import { isKillSwitchActive } from '../guards/killswitch.js';
 
 const FIXED_WINDOWS_PATH = ['C:\\Program Files\\nodejs', 'C:\\Program Files\\Git\\cmd', 'C:\\Windows\\System32', 'C:\\Windows'].join(';');
 const FIXED_POSIX_PATH = ['/usr/local/bin', '/usr/bin', '/bin'].join(':');
-const GIT_EXECUTABLE = 'git';
+const FIXED_GIT_EXECUTABLE = process.platform === 'win32' ? 'C:\\Program Files\\Git\\cmd\\git.exe' : '/usr/bin/git';
+
+export function validateGitExecutablePath(executablePath: string): string {
+  if (!isAbsolute(executablePath)) throw new Error('Trusted Git executable path must be absolute');
+  let executableIsFile: boolean;
+  try {
+    executableIsFile = statSync(executablePath).isFile();
+  } catch {
+    throw new Error('Trusted Git executable was not found at the configured path');
+  }
+  if (!executableIsFile) throw new Error('Trusted Git executable path does not refer to a file');
+  return executablePath;
+}
+
+export function gitExecutablePath(): string {
+  return validateGitExecutablePath(FIXED_GIT_EXECUTABLE);
+}
 
 function tirionExecutable(environment: NodeJS.ProcessEnv): string {
   return process.platform === 'win32' ? join(environment.LOCALAPPDATA ?? '', 'Programs', 'tirion', 'tirion.exe') : '/usr/local/bin/tirion';
 }
 
 function gitOutput(cwd: string, args: string[]): string {
-  return execFileSync(GIT_EXECUTABLE, ['-C', cwd, ...args], { encoding: 'utf8', env: safeEnvironment() }).trim();
+  return execFileSync(gitExecutablePath(), ['-C', cwd, ...args], { encoding: 'utf8', env: safeEnvironment() }).trim();
 }
 
 function runGit(cwd: string, args: string[]): void {
-  execFileSync(GIT_EXECUTABLE, ['-C', cwd, ...args], { stdio: 'ignore', env: safeEnvironment() });
+  execFileSync(gitExecutablePath(), ['-C', cwd, ...args], { stdio: 'ignore', env: safeEnvironment() });
 }
 
 export function ensureCleanWorktree(worktreePath: string, root: string): void {
