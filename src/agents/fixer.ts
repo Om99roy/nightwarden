@@ -6,6 +6,14 @@ import type { FixerHandoff, PackageCandidate } from './contracts.js';
 import { isSafePackageName, isStableVersion } from '../guards/package-vetting.js';
 import { isKillSwitchActive } from '../guards/killswitch.js';
 
+const FIXED_WINDOWS_PATH = ['C:\\Program Files\\nodejs', 'C:\\Program Files\\Git\\cmd', 'C:\\Windows\\System32', 'C:\\Windows'].join(';');
+const FIXED_POSIX_PATH = ['/usr/local/bin', '/usr/bin', '/bin'].join(':');
+const GIT_EXECUTABLE = process.platform === 'win32' ? 'C:\\Program Files\\Git\\cmd\\git.exe' : '/usr/bin/git';
+
+function tirionExecutable(environment: NodeJS.ProcessEnv): string {
+  return process.platform === 'win32' ? join(environment.LOCALAPPDATA ?? '', 'Programs', 'tirion', 'tirion.exe') : '/usr/local/bin/tirion';
+}
+
 export interface FixerAdapters {
   ensureWorktree(path: string, root: string): Promise<void>;
   runTirion(prompt: string, cwd: string, environment: NodeJS.ProcessEnv): Promise<void>;
@@ -15,10 +23,15 @@ export interface FixerAdapters {
 }
 
 function safeEnvironment(): NodeJS.ProcessEnv {
-  const allowed = ['PATH', 'Path', 'PATHEXT', 'SystemRoot', 'WINDIR', 'ComSpec', 'COMSPEC', 'TEMP', 'TMP', 'HOME', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA'];
-  const environment: NodeJS.ProcessEnv = {};
+  const environment: NodeJS.ProcessEnv = { PATH: process.platform === 'win32' ? FIXED_WINDOWS_PATH : FIXED_POSIX_PATH };
+  const allowed = ['TEMP', 'TMP', 'HOME', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA'];
   for (const key of allowed) if (process.env[key] !== undefined) environment[key] = process.env[key];
-  if (!environment.PATH && environment.Path) environment.PATH = environment.Path;
+  if (process.platform === 'win32') {
+    environment.PATHEXT = '.COM;.EXE;.BAT;.CMD';
+    environment.SystemRoot = 'C:\\Windows';
+    environment.WINDIR = 'C:\\Windows';
+    environment.ComSpec = 'C:\\Windows\\System32\\cmd.exe';
+  }
   return environment;
 }
 
@@ -28,7 +41,7 @@ function packageNames(manifest: Record<string, unknown>): string[] {
     const value = manifest[section];
     if (value && typeof value === 'object' && !Array.isArray(value)) for (const name of Object.keys(value)) names.add(name);
   }
-  return [...names].sort();
+  return [...names].sort((a, b) => a.localeCompare(b));
 }
 
 function readManifest(targetRoot: string): Record<string, unknown> {
@@ -45,35 +58,38 @@ function currentVersion(manifest: Record<string, unknown>, name: string): string
   return undefined;
 }
 
-function command(commandName: string, args: string[], cwd: string, environment: NodeJS.ProcessEnv, timeout = 600_000): Promise<void> {
-  const result = spawnSync(commandName, args, { cwd, env: environment, encoding: 'utf8', timeout, shell: process.platform === 'win32', stdio: 'ignore' });
-  if (result.error || result.status !== 0) throw new Error(`${commandName} failed or timed out`);
-  return Promise.resolve();
+function runNpm(script: 'install' | 'test', cwd: string, environment: NodeJS.ProcessEnv): void {
+  const args = script === 'install' ? ['ci', '--ignore-scripts'] : ['test'];
+  const npmPath = join(dirname(process.execPath), process.platform === 'win32' ? 'npm.cmd' : 'npm');
+  const commandName = process.platform === 'win32' ? `\"${npmPath}\"` : npmPath;
+  const shell = process.platform === 'win32' ? 'C:\\Windows\\System32\\cmd.exe' : false;
+  const result = spawnSync(commandName, args, { cwd, env: environment, encoding: 'utf8', timeout: 600_000, shell, stdio: 'ignore' });
+  if (result.error || result.status !== 0) throw new Error(`npm ${script} failed or timed out`);
 }
 
 function defaultAdapters(): FixerAdapters {
   return {
     async ensureWorktree(path, root) {
       if (existsSync(path)) {
-        execFileSync('git', ['-C', path, 'rev-parse', '--show-toplevel'], { stdio: 'ignore' });
+        execFileSync(GIT_EXECUTABLE, ['-C', path, 'rev-parse', '--show-toplevel'], { stdio: 'ignore', env: safeEnvironment() });
         return;
       }
       mkdirSync(dirname(path), { recursive: true });
-      execFileSync('git', ['-C', root, 'worktree', 'add', '--detach', path, 'HEAD'], { stdio: 'ignore' });
+      execFileSync(GIT_EXECUTABLE, ['-C', root, 'worktree', 'add', '--detach', path, 'HEAD'], { stdio: 'ignore', env: safeEnvironment() });
     },
     async runTirion(prompt, cwd, environment) {
-      const result = spawnSync('tirion', ['--prompt', prompt, '--prompt-permission-mode', 'fail-on-ask', '--ephemeral'], { cwd, env: environment, encoding: 'utf8', timeout: 600_000, stdio: 'ignore' });
+      const result = spawnSync(tirionExecutable(environment), ['--prompt', prompt, '--prompt-permission-mode', 'fail-on-ask', '--ephemeral'], { cwd, env: environment, encoding: 'utf8', timeout: 600_000, stdio: 'ignore' });
       if (result.error || result.status !== 0) throw new Error('Tirion failed or timed out');
     },
     async install(targetRoot, environment) {
-      await command(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['ci', '--ignore-scripts'], targetRoot, environment);
+      runNpm('install', targetRoot, environment);
     },
     async test(root, environment) {
-      await command(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['test'], root, environment);
+      runNpm('test', root, environment);
     },
     async changedPaths(worktree) {
-      const diff = execFileSync('git', ['-C', worktree, 'diff', '--name-only', 'HEAD'], { encoding: 'utf8' }).split(/\r?\n/).filter(Boolean);
-      const untracked = execFileSync('git', ['-C', worktree, 'ls-files', '--others', '--exclude-standard'], { encoding: 'utf8' }).split(/\r?\n/).filter(Boolean);
+      const diff = execFileSync(GIT_EXECUTABLE, ['-C', worktree, 'diff', '--name-only', 'HEAD'], { encoding: 'utf8', env: safeEnvironment() }).split(/\r?\n/).filter(Boolean);
+      const untracked = execFileSync(GIT_EXECUTABLE, ['-C', worktree, 'ls-files', '--others', '--exclude-standard'], { encoding: 'utf8', env: safeEnvironment() }).split(/\r?\n/).filter(Boolean);
       return [...new Set([...diff, ...untracked])];
     }
   };

@@ -91,27 +91,35 @@ describe('package vetting and Scout', () => {
 describe('Fixer isolation', () => {
   it('updates only the approved package in a worktree and hides token environment variables', async () => withTemp(async (root) => {
     const oldToken = process.env.GITHUB_TOKEN;
+    const oldPath = process.env.PATH;
     process.env.GITHUB_TOKEN = 'must-not-pass';
+    process.env.PATH = `${root};${oldPath ?? ''}`;
     const adapters: FixerAdapters = {
       async ensureWorktree(path) {
         await mkdir(join(path, 'target-repo'), { recursive: true });
-        await writeFile(join(path, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '1.0.0', stable: '2.0.0' } }));
+        await writeFile(join(path, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '1.0.0', stable: '2.0.0', alpha: '1.0.0', zebra: '1.0.0' } }));
       },
       async runTirion(_prompt, cwd, environment) {
         assert.equal(environment.GITHUB_TOKEN, undefined);
-        await writeFile(join(cwd, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '1.1.0', stable: '2.0.0' } }));
+        assert.notEqual(environment.PATH, process.env.PATH);
+        assert.equal(environment.PATH?.includes(root), false);
+        const expectedPath = process.platform === 'win32' ? 'C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Windows\\System32;C:\\Windows' : '/usr/local/bin:/usr/bin:/bin';
+        assert.equal(environment.PATH, expectedPath);
+        await writeFile(join(cwd, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '1.1.0', stable: '2.0.0', alpha: '1.0.0', zebra: '1.0.0' } }));
       },
       async install() {}, async test() {}, async changedPaths() { return ['target-repo/package.json', 'target-repo/package-lock.json']; }
     };
     try {
-      const result = await fixApprovedPackage(root, 'cycle-1', approved, ['safe-lib', 'stable'], adapters);
+      const result = await fixApprovedPackage(root, 'cycle-1', approved, ['stable', 'safe-lib', 'zebra', 'alpha'], adapters);
       assert.equal(result.status, 'updated');
       assert.equal(result.testsPassed, true);
       assert.equal(result.changedPaths.length, 2);
-      assert.deepEqual(result.updatedDependencyNames, ['safe-lib', 'stable']);
+      assert.deepEqual(result.updatedDependencyNames, ['alpha', 'safe-lib', 'stable', 'zebra']);
     } finally {
       if (oldToken === undefined) delete process.env.GITHUB_TOKEN;
       else process.env.GITHUB_TOKEN = oldToken;
+      if (oldPath === undefined) delete process.env.PATH;
+      else process.env.PATH = oldPath;
     }
   }));
 
@@ -143,7 +151,7 @@ describe('Fixer isolation', () => {
 describe('Gatekeeper decisions', () => {
   it('opens a PR only after scoped, dependency-safe, tested change passes branch Sonar', async () => {
     const policy = await loadPolicy();
-    const fix: FixerHandoff = { schemaVersion: 1, cycleId: 'gate-1', agent: 'fixer', status: 'updated', candidate: approved, worktreePath: '/tmp/worktree', changedPaths: ['target-repo/package.json', 'target-repo/package-lock.json'], originalDependencyNames: ['safe-lib'], updatedDependencyNames: ['safe-lib'], testsPassed: true, reason: 'tests passed' };
+    const fix: FixerHandoff = { schemaVersion: 1, cycleId: 'gate-1', agent: 'fixer', status: 'updated', candidate: approved, worktreePath: '/tmp/worktree', changedPaths: ['target-repo/package.json', 'target-repo/package-lock.json'], originalDependencyNames: ['zebra', 'safe-lib', 'alpha'], updatedDependencyNames: ['alpha', 'zebra', 'safe-lib'], testsPassed: true, reason: 'tests passed' };
     let opened = false;
     const result = await gatekeeperReview(fix, policy, { async checkSonarGate() { return { status: 'passed', reason: 'check run passed' }; }, async openPullRequest() { opened = true; return 'https://example.test/pr/1'; } });
     assert.equal(result.decision, 'approve');
@@ -153,7 +161,7 @@ describe('Gatekeeper decisions', () => {
 
   it('refuses failed scope, dependency changes, tests, and unknown Sonar results', async () => {
     const policy = await loadPolicy();
-    const base: FixerHandoff = { schemaVersion: 1, cycleId: 'gate-2', agent: 'fixer', status: 'updated', candidate: approved, changedPaths: ['target-repo/package.json'], originalDependencyNames: ['safe-lib'], updatedDependencyNames: ['safe-lib'], testsPassed: true, reason: 'tests passed' };
+    const base: FixerHandoff = { schemaVersion: 1, cycleId: 'gate-2', agent: 'fixer', status: 'updated', candidate: approved, changedPaths: ['target-repo/package.json'], originalDependencyNames: ['zebra', 'safe-lib', 'alpha'], updatedDependencyNames: ['alpha', 'zebra', 'safe-lib'], testsPassed: true, reason: 'tests passed' };
     assert.equal((await gatekeeperReview({ ...base, changedPaths: ['.env'] }, policy)).decision, 'refuse');
     assert.equal((await gatekeeperReview({ ...base, updatedDependencyNames: ['safe-lib', 'new-dep'] }, policy)).decision, 'refuse');
     assert.equal((await gatekeeperReview({ ...base, testsPassed: false }, policy)).decision, 'refuse');
