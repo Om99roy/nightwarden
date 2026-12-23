@@ -71,6 +71,21 @@ describe('package vetting and Scout', () => {
     assert.equal(result.candidates.find((item) => item.name === 'fresh')?.decision, 'needs-human');
   }));
 
+  it('requires human review for major updates while approving minor and patch updates', async () => withTemp(async (root) => {
+    await writeFile(join(root, 'package.json'), JSON.stringify({ dependencies: { major: '4.17.21', minor: '1.0.0', patch: '1.0.0' } }));
+    const targets: Record<string, string> = { major: '5.0.6', minor: '1.1.0', patch: '1.0.1' };
+    const fetcher: typeof fetch = async (input) => {
+      const name = decodeURIComponent(String(input).slice('https://registry.test/'.length));
+      return new Response(JSON.stringify(registryPackage(targets[name]!)), { status: 200 });
+    };
+    const result = await scoutDependencies(root, 7, { fetcher, now: () => Date.parse('2026-01-01T00:00:00.000Z'), registryUrl: 'https://registry.test' });
+    const candidates = new Map(result.candidates.map((candidate) => [candidate.name, candidate]));
+    assert.equal(candidates.get('major')?.decision, 'needs-human');
+    assert.equal(candidates.get('major')?.reason, 'major version change requires review');
+    assert.equal(candidates.get('minor')?.decision, 'approved');
+    assert.equal(candidates.get('patch')?.decision, 'approved');
+  }));
+
   it('returns no candidates for an empty manifest without contacting the registry', async () => withTemp(async (root) => {
     await writeFile(join(root, 'package.json'), JSON.stringify({ dependencies: {}, devDependencies: {} }));
     const result = await scoutDependencies(root, 7, { fetcher: async () => { throw new Error('must not fetch'); } });

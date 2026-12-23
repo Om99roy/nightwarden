@@ -13,7 +13,9 @@ describe('policy and safety guards', () => {
     const policy = await loadPolicy();
     assert.equal(policy.budget.maxRuntimeMinutes, 420);
     assert.equal(policy.schedule.cycleMinutes, 20);
+    assert.equal(policy.packageVetting.majorVersionChangesRequireHuman, true);
     assert.throws(() => validatePolicy({ version: 1 }), /invalid_type/);
+    assert.throws(() => validatePolicy({ ...policy, packageVetting: { ...policy.packageVetting, majorVersionChangesRequireHuman: false } }));
   });
 
   it('enforces allow-listed and forbidden diff paths', async () => {

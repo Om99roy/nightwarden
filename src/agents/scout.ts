@@ -9,6 +9,7 @@ export interface ScoutOptions {
   now?: () => number;
   registryUrl?: string;
   stopRequested?: () => Promise<boolean>;
+  majorVersionChangesRequireHuman?: true;
 }
 
 function record(value: unknown): RegistryObject | undefined {
@@ -38,7 +39,11 @@ function dependencyEntries(manifest: RegistryObject): Array<[string, string]> {
   return entries.sort(([left], [right]) => left.localeCompare(right));
 }
 
-function metadataCandidate(name: string, currentVersion: string, metadata: RegistryObject, minimumAgeDays: number, now: number): PackageCandidate {
+function versionMajor(version: string): string | undefined {
+  return /^v?(\d+)\./.exec(version)?.[1];
+}
+
+function metadataCandidate(name: string, currentVersion: string, metadata: RegistryObject, minimumAgeDays: number, now: number, majorVersionChangesRequireHuman: boolean): PackageCandidate {
   const tags = record(metadata['dist-tags']);
   const targetVersion = typeof tags?.latest === 'string' ? tags.latest : undefined;
   if (!targetVersion || !isStableVersion(targetVersion)) {
@@ -46,6 +51,9 @@ function metadataCandidate(name: string, currentVersion: string, metadata: Regis
   }
   const comparison = compareStableVersions(targetVersion, currentVersion);
   if (comparison === undefined) return { name, currentVersion, targetVersion, decision: 'needs-human', reason: 'Current dependency version is not a stable version' };
+  if (majorVersionChangesRequireHuman && versionMajor(currentVersion) !== versionMajor(targetVersion)) {
+    return { name, currentVersion, targetVersion, decision: 'needs-human', reason: 'major version change requires review' };
+  }
   if (comparison <= 0) return { name, currentVersion, targetVersion, decision: 'current', reason: 'No newer stable release is available' };
   const versions = record(metadata.versions);
   const release = record(versions?.[targetVersion]);
@@ -83,7 +91,7 @@ export async function scoutDependencies(targetRoot: string, minimumAgeDays: numb
         candidates.push({ name, currentVersion, decision: 'needs-human', reason: `Registry returned HTTP ${response.status}` });
       } else {
         const metadata = registryPackument(await response.json());
-        candidates.push(metadata ? metadataCandidate(name, currentVersion.replace(/^[~^]/, ''), metadata, minimumAgeDays, now) : { name, currentVersion, decision: 'needs-human', reason: 'Registry response is not a JSON object' });
+        candidates.push(metadata ? metadataCandidate(name, currentVersion.replace(/^[~^]/, ''), metadata, minimumAgeDays, now, options.majorVersionChangesRequireHuman ?? true) : { name, currentVersion, decision: 'needs-human', reason: 'Registry response is not a JSON object' });
       }
     } catch {
       candidates.push({ name, currentVersion, decision: 'needs-human', reason: 'Registry request failed; no update was approved' });

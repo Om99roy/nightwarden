@@ -46,7 +46,7 @@ export async function runCycle(root: string, policy: NightwardenPolicy, adapters
   if (resume) await receipt(root, date, cycleId, 'workflow', 'workflow-resumed', existing?.checkpoint ? 'Restarted from the latest saved Omega checkpoint' : 'Restarted the incomplete cycle; no checkpoint had been recorded yet', { cycle });
   const scoutTool = agentTool('nightwarden_scout', 'Read-only npm metadata and target manifest scout', async () => {
     const stopped = await isKillSwitchActive(join(root, 'STOP'));
-    const result = stopped ? { candidates: [], dependencyNames: [] } : await scoutDependencies(join(root, policy.target.path), policy.packageVetting.minimumReleaseAgeDays, { ...(adapters.fetcher ? { fetcher: adapters.fetcher } : {}), ...(adapters.now ? { now: adapters.now } : {}), stopRequested: () => isKillSwitchActive(join(root, 'STOP')) });
+    const result = stopped ? { candidates: [], dependencyNames: [] } : await scoutDependencies(join(root, policy.target.path), policy.packageVetting.minimumReleaseAgeDays, { ...(adapters.fetcher ? { fetcher: adapters.fetcher } : {}), ...(adapters.now ? { now: adapters.now } : {}), stopRequested: () => isKillSwitchActive(join(root, 'STOP')), majorVersionChangesRequireHuman: policy.packageVetting.majorVersionChangesRequireHuman });
     const handoff: ScoutHandoff = { schemaVersion: 1, cycleId, agent: 'scout', stopped: stopped || await isKillSwitchActive(join(root, 'STOP')), candidates: result.candidates, dependencyNames: result.dependencyNames };
     await saveHandoff(root, handoff);
     for (const candidate of handoff.candidates) await receipt(root, date, cycleId, 'scout', `scout-${candidate.decision}`, candidate.reason, candidateEvidence(candidate));

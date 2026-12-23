@@ -4,6 +4,7 @@ target:
   path: target-repo
 packageVetting:
   minimumReleaseAgeDays: 7
+  majorVersionChangesRequireHuman: true
   publisherChangesRequireHuman: true
   installScriptsRequireHuman: true
   maxNameDistance: 1

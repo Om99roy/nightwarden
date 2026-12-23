@@ -7,6 +7,7 @@ const PolicySchema = z.object({
   target: z.object({ kind: z.literal('sample'), path: z.literal('target-repo') }).strict(),
   packageVetting: z.object({
     minimumReleaseAgeDays: z.number().int().min(1).max(365),
+    majorVersionChangesRequireHuman: z.literal(true),
     publisherChangesRequireHuman: z.boolean(),
     installScriptsRequireHuman: z.boolean(),
     maxNameDistance: z.number().int().min(0).max(2)
