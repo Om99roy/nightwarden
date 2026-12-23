@@ -101,6 +101,7 @@ describe('Fixer isolation', () => {
     const oldPath = process.env.PATH;
     process.env.GITHUB_TOKEN = 'must-not-pass';
     process.env.PATH = `${root};${oldPath ?? ''}`;
+    let testRoot: string | undefined;
     const adapters: FixerAdapters = {
       async ensureWorktree(path) {
         await mkdir(join(path, 'target-repo'), { recursive: true });
@@ -114,7 +115,7 @@ describe('Fixer isolation', () => {
         assert.equal(environment.PATH, expectedPath);
         await writeFile(join(cwd, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '~1.1.0', stable: '2.0.0', alpha: '1.0.0', zebra: '1.0.0' } }));
       },
-      async install() {}, async test() {}, async changedPaths() { return ['target-repo/package.json', 'target-repo/package-lock.json']; }
+      async install() {}, async test(path) { testRoot = path; }, async changedPaths() { return ['target-repo/package.json', 'target-repo/package-lock.json']; }
     };
     try {
       const result = await fixApprovedPackage(root, 'cycle-1', approved, ['stable', 'safe-lib', 'zebra', 'alpha'], adapters);
@@ -122,6 +123,7 @@ describe('Fixer isolation', () => {
       assert.equal(result.testsPassed, true);
       assert.equal(result.changedPaths.length, 2);
       assert.deepEqual(result.updatedDependencyNames, ['alpha', 'safe-lib', 'stable', 'zebra']);
+      assert.equal(testRoot, join(result.worktreePath ?? '', 'target-repo'));
       const nextCycle = await fixApprovedPackage(root, 'cycle-1b', approved, ['safe-lib', 'stable', 'alpha', 'zebra'], adapters);
       assert.equal(nextCycle.status, 'updated');
       assert.notEqual(nextCycle.worktreePath, result.worktreePath);
@@ -154,6 +156,14 @@ describe('Fixer isolation', () => {
     assert.equal(failed.status, 'refused');
     assert.match(failed.reason, /Tirion failed \(Error\)/);
     assert.doesNotMatch(failed.reason, /not copied to receipt/);
+    let noOpInstalled = false;
+    let noOpTested = false;
+    const noOpAdapters: FixerAdapters = { ...staleAdapters, async ensureWorktree(path) { await mkdir(join(path, 'target-repo'), { recursive: true }); await writeFile(join(path, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '1.0.0' } })); }, async install() { noOpInstalled = true; }, async test() { noOpTested = true; } };
+    const noOp = await fixApprovedPackage(root, 'cycle-4b', approved, ['safe-lib'], noOpAdapters);
+    assert.equal(noOp.status, 'refused');
+    assert.match(noOp.reason, /Tirion did not set the approved target version/);
+    assert.equal(noOpInstalled, false);
+    assert.equal(noOpTested, false);
     const stoppedAdapters: FixerAdapters = {
       async ensureWorktree(path) { await mkdir(join(path, 'target-repo'), { recursive: true }); await writeFile(join(path, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '1.0.0' } })); },
       async runTirion(_prompt, cwd) { await writeFile(join(cwd, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '1.1.0' } })); },

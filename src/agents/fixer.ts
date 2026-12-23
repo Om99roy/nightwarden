@@ -170,12 +170,14 @@ export async function fixApprovedPackage(root: string, cycleId: string, candidat
       stage = 'Tirion';
       await adapters.runTirion(fixerPrompt(candidate), worktreePath, environment);
     }
+    const afterTirion = currentVersion(readManifest(targetRoot), candidate.name);
+    if (!sameStableVersion(afterTirion, candidate.targetVersion)) return { ...base, status: 'refused', candidate, worktreePath, reason: 'Tirion did not set the approved target version' };
     if (await isKillSwitchActive(join(root, 'STOP'))) return { ...base, status: 'stopped', candidate, worktreePath, reason: 'STOP file detected before install and tests' };
     stage = 'npm ci --ignore-scripts';
     await adapters.install(targetRoot, environment);
     if (await isKillSwitchActive(join(root, 'STOP'))) return { ...base, status: 'stopped', candidate, worktreePath, reason: 'STOP file detected after install and before tests' };
     stage = 'npm test';
-    await adapters.test(worktreePath, environment);
+    await adapters.test(targetRoot, environment);
     stage = 'manifest verification';
     const after = readManifest(targetRoot);
     const updated = currentVersion(after, candidate.name);
