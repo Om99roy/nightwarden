@@ -27,5 +27,5 @@ budget:
   maxTokens: 50000
   maxRuntimeMinutes: 420
 schedule:
-  cycleMinutes: 30
+  cycleMinutes: 20
   runHours: 6
