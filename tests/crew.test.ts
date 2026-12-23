@@ -47,21 +47,26 @@ describe('package vetting and Scout', () => {
   });
 
   it('lists updates and applies the vetting guard to registry metadata', async () => withTemp(async (root) => {
-    await writeFile(join(root, 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '^1.0.0', scripted: '1.0.0', current: '1.1.0', missing: '1.0.0', 'no-release': '1.0.0' } }));
-    const fetcher: typeof fetch = async (input) => {
+    await writeFile(join(root, 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '^1.0.0', scripted: '1.0.0', current: '1.1.0', missing: '1.0.0', 'no-release': '1.0.0', 'bad-time': '1.0.0', fresh: '1.0.0' } }));
+    const fetcher: typeof fetch = async (input, init) => {
+      assert.equal(new Headers(init?.headers).get('accept'), 'application/json');
       const name = decodeURIComponent(String(input).slice('https://registry.test/'.length));
       if (name === 'missing') return new Response('', { status: 404 });
       if (name === 'no-release') return new Response(JSON.stringify({ 'dist-tags': { latest: '1.1.0' }, versions: {}, time: {} }), { status: 200 });
-      const metadata = name === 'scripted' ? registryPackage('1.1.0', { postinstall: 'node setup.js' }) : registryPackage(name === 'current' ? '1.1.0' : '1.2.0');
-      return new Response(JSON.stringify(metadata), { status: 200 });
+      const version = name === 'current' ? '1.1.0' : '1.2.0';
+      const base = name === 'scripted' ? registryPackage('1.1.0', { postinstall: 'node setup.js' }) : registryPackage(version);
+      const metadata = name === 'bad-time' ? { ...base, time: { [version]: 'not-a-date' } } : name === 'fresh' ? { ...base, time: { [version]: '2025-12-30T00:00:00.000Z' } } : base;
+      return new Response(JSON.stringify(name === 'safe-lib' ? [metadata] : metadata), { status: 200 });
     };
     const result = await scoutDependencies(root, 7, { fetcher, now: () => Date.parse('2026-01-01T00:00:00.000Z'), registryUrl: 'https://registry.test' });
-    assert.deepEqual(result.dependencyNames, ['current', 'missing', 'no-release', 'safe-lib', 'scripted']);
+    assert.deepEqual(result.dependencyNames, ['bad-time', 'current', 'fresh', 'missing', 'no-release', 'safe-lib', 'scripted']);
     assert.equal(result.candidates.find((item) => item.name === 'safe-lib')?.decision, 'approved');
     assert.equal(result.candidates.find((item) => item.name === 'scripted')?.decision, 'needs-human');
     assert.equal(result.candidates.find((item) => item.name === 'current')?.decision, 'current');
     assert.equal(result.candidates.find((item) => item.name === 'missing')?.decision, 'rejected');
     assert.equal(result.candidates.find((item) => item.name === 'no-release')?.decision, 'needs-human');
+    assert.equal(result.candidates.find((item) => item.name === 'bad-time')?.decision, 'needs-human');
+    assert.equal(result.candidates.find((item) => item.name === 'fresh')?.decision, 'needs-human');
   }));
 
   it('returns no candidates for an empty manifest without contacting the registry', async () => withTemp(async (root) => {

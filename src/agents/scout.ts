@@ -15,6 +15,18 @@ function record(value: unknown): RegistryObject | undefined {
   return value !== null && typeof value === 'object' && !Array.isArray(value) ? value as RegistryObject : undefined;
 }
 
+function registryPackument(value: unknown): RegistryObject | undefined {
+  if (Array.isArray(value)) return value.length === 1 ? record(value[0]) : undefined;
+  return record(value);
+}
+
+function releasePublishedAt(metadata: RegistryObject, version: string): string | undefined {
+  const time = metadata.time;
+  const timeMap = Array.isArray(time) ? (time.length === 1 ? record(time[0]) : undefined) : record(time);
+  const publishedAt = timeMap?.[version];
+  return typeof publishedAt === 'string' ? publishedAt : undefined;
+}
+
 function dependencyEntries(manifest: RegistryObject): Array<[string, string]> {
   const entries: Array<[string, string]> = [];
   for (const section of ['dependencies', 'devDependencies']) {
@@ -40,8 +52,7 @@ function metadataCandidate(name: string, currentVersion: string, metadata: Regis
   if (!release) return { name, currentVersion, targetVersion, decision: 'needs-human', reason: 'Registry release metadata is missing' };
   const scripts = record(release.scripts);
   const installScripts = scripts ? ['preinstall', 'install', 'postinstall'].filter((key) => Object.prototype.hasOwnProperty.call(scripts, key)) : [];
-  const times = record(metadata.time);
-  const publishedAt = typeof times?.[targetVersion] === 'string' ? times[targetVersion] as string : undefined;
+  const publishedAt = releasePublishedAt(metadata, targetVersion);
   const vetted = vetPackageRelease({ exists: true, version: targetVersion, ...(publishedAt === undefined ? {} : { publishedAt }), installScripts }, minimumAgeDays, now);
   return { name, currentVersion, targetVersion, decision: vetted.decision, reason: vetted.reason, ...(vetted.ageDays === undefined ? {} : { ageDays: vetted.ageDays }) };
 }
@@ -65,13 +76,13 @@ export async function scoutDependencies(targetRoot: string, minimumAgeDays: numb
       continue;
     }
     try {
-      const response = await fetcher(`${registryUrl}/${encodeURIComponent(name)}`, { headers: { accept: 'application/vnd.npm.install-v1+json' } });
+      const response = await fetcher(`${registryUrl}/${encodeURIComponent(name)}`, { headers: { accept: 'application/json' } });
       if (response.status === 404) {
         candidates.push({ name, currentVersion, decision: 'rejected', reason: 'Package does not exist on the npm registry' });
       } else if (!response.ok) {
         candidates.push({ name, currentVersion, decision: 'needs-human', reason: `Registry returned HTTP ${response.status}` });
       } else {
-        const metadata = record(await response.json());
+        const metadata = registryPackument(await response.json());
         candidates.push(metadata ? metadataCandidate(name, currentVersion.replace(/^[~^]/, ''), metadata, minimumAgeDays, now) : { name, currentVersion, decision: 'needs-human', reason: 'Registry response is not a JSON object' });
       }
     } catch {
