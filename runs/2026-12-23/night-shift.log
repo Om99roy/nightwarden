@@ -1,0 +1,970 @@
+2026-12-23T13:10:09.625Z [workflow] night-run-started: Cycle interval is 10 minute(s)
+2026-12-23T13:10:09.644Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T13:10:09.650Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T13:10:09.656Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:10:09.659Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T13:10:15.486Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:10:15.487Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:10:15.490Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:10:15.493Z [scout] scout-current: No newer stable release is available
+2026-12-23T13:10:15.496Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:10:15.499Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:10:15.501Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:10:15.504Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T13:10:15.514Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T13:10:15.519Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:10:15.522Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T13:10:15.537Z [fixer] fixer-no-update: No approved package was available
+2026-12-23T13:10:15.547Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T13:10:15.552Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:10:15.555Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T13:10:15.570Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T13:10:15.580Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T13:10:15.586Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:10:15.589Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T13:10:15.604Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T13:10:15.614Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T13:10:15.620Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:10:15.623Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T13:10:15.626Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T13:10:15.632Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:10:15.639Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:12:24.691Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T13:12:24.696Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T13:12:24.702Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:12:24.704Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T13:12:26.782Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:12:26.785Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:12:26.787Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:12:26.789Z [scout] scout-current: No newer stable release is available
+2026-12-23T13:12:26.791Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:12:26.797Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:12:26.800Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:12:26.803Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T13:12:26.814Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T13:12:26.821Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:12:26.825Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T13:12:26.839Z [fixer] fixer-no-update: No approved package was available
+2026-12-23T13:12:26.849Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T13:12:26.855Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:12:26.857Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T13:12:26.871Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T13:12:26.881Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T13:12:26.886Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:12:26.889Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T13:12:26.903Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T13:12:26.914Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T13:12:26.920Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:12:26.923Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T13:12:26.927Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T13:12:26.934Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:12:26.942Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:22:27.228Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T13:22:27.248Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T13:22:27.260Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:22:27.284Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T13:22:30.763Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:22:30.767Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:22:30.775Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:22:30.779Z [scout] scout-current: No newer stable release is available
+2026-12-23T13:22:30.782Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:22:30.795Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:22:30.807Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:22:30.812Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T13:22:30.832Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T13:22:30.845Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:22:30.851Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T13:22:30.928Z [fixer] fixer-no-update: No approved package was available
+2026-12-23T13:22:30.984Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T13:22:30.997Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:22:31.010Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T13:22:31.036Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T13:22:31.102Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T13:22:31.145Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:22:31.151Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T13:22:31.209Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T13:22:31.242Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T13:22:31.255Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:22:31.276Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T13:22:31.280Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T13:22:31.297Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:22:31.318Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:32:31.371Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T13:32:31.379Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T13:32:31.392Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:32:31.399Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T13:32:40.719Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:32:40.724Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:32:40.728Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:32:40.731Z [scout] scout-current: No newer stable release is available
+2026-12-23T13:32:40.734Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:32:40.738Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:32:40.742Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:32:40.745Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T13:32:40.756Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T13:32:40.762Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:32:40.765Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T13:32:40.780Z [fixer] fixer-no-update: No approved package was available
+2026-12-23T13:32:40.795Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T13:32:40.810Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:32:40.821Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T13:32:40.852Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T13:32:40.908Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T13:32:40.915Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:32:40.924Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T13:32:40.951Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T13:32:40.974Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T13:32:40.979Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:32:40.983Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T13:32:40.987Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T13:32:40.995Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:32:41.007Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:45:55.616Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T13:45:55.626Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T13:45:55.640Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:45:55.653Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T13:45:59.270Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:45:59.277Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:45:59.281Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:45:59.285Z [scout] scout-current: No newer stable release is available
+2026-12-23T13:45:59.287Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:45:59.292Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:45:59.296Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:45:59.301Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T13:45:59.312Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T13:45:59.318Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:45:59.320Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T13:45:59.333Z [fixer] fixer-no-update: No approved package was available
+2026-12-23T13:45:59.341Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T13:45:59.346Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:45:59.349Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T13:45:59.362Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T13:45:59.372Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T13:45:59.381Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:45:59.383Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T13:45:59.397Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T13:45:59.406Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T13:45:59.412Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:45:59.416Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T13:45:59.421Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T13:45:59.427Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:45:59.437Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:55:59.532Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T13:55:59.541Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T13:55:59.548Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:55:59.556Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T13:56:02.641Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:56:02.645Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:56:02.649Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:56:02.654Z [scout] scout-current: No newer stable release is available
+2026-12-23T13:56:02.659Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:56:02.665Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:56:02.669Z [scout] scout-needs-human: Release publish date is missing or invalid
+2026-12-23T13:56:02.674Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T13:56:02.684Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T13:56:02.693Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:56:02.699Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T13:56:02.718Z [fixer] fixer-no-update: No approved package was available
+2026-12-23T13:56:02.731Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T13:56:02.741Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:56:02.748Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T13:56:02.764Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T13:56:02.775Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T13:56:02.781Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:56:02.784Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T13:56:02.820Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T13:56:02.838Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T13:56:02.844Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:56:02.848Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T13:56:02.853Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T13:56:02.858Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:56:02.865Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:57:36.942Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T13:57:36.949Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T13:57:36.958Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:57:36.963Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T13:57:39.994Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T13:57:40.004Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T13:57:40.009Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T13:57:40.013Z [scout] scout-current: No newer stable release is available
+2026-12-23T13:57:40.022Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T13:57:40.042Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T13:57:40.047Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T13:57:40.059Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T13:57:40.084Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T13:57:40.095Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:57:40.107Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T13:57:40.411Z [fixer] fixer-refused: Dependency changed since Scout approved it
+2026-12-23T13:57:40.469Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T13:57:40.481Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:57:40.491Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T13:57:40.509Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T13:57:40.520Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T13:57:40.525Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:57:40.528Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T13:57:40.547Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T13:57:40.557Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T13:57:40.562Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:57:40.565Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T13:57:40.568Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T13:57:40.573Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:57:40.579Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:59:33.210Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T13:59:33.216Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T13:59:33.223Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:59:33.227Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T13:59:35.919Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T13:59:35.927Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T13:59:35.942Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T13:59:35.949Z [scout] scout-current: No newer stable release is available
+2026-12-23T13:59:35.956Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T13:59:35.971Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T13:59:35.978Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T13:59:35.983Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T13:59:36.020Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T13:59:36.050Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:59:36.055Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T13:59:36.168Z [fixer] fixer-refused: Dependency changed since Scout approved it
+2026-12-23T13:59:36.185Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T13:59:36.194Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:59:36.199Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T13:59:36.225Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T13:59:36.249Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T13:59:36.259Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:59:36.264Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T13:59:36.289Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T13:59:36.305Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T13:59:36.315Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:59:36.322Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T13:59:36.328Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T13:59:36.338Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T13:59:36.355Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:09:36.399Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T14:09:36.404Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T14:09:36.410Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:09:36.415Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T14:09:39.972Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T14:09:39.977Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T14:09:39.985Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T14:09:39.989Z [scout] scout-current: No newer stable release is available
+2026-12-23T14:09:39.994Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T14:09:39.999Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T14:09:40.003Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T14:09:40.016Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T14:09:40.030Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T14:09:40.039Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:09:40.046Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T14:09:40.098Z [fixer] fixer-refused: Dependency changed since Scout approved it
+2026-12-23T14:09:40.111Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T14:09:40.121Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:09:40.126Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T14:09:40.148Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T14:09:40.160Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T14:09:40.168Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:09:40.171Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T14:09:40.186Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T14:09:40.197Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T14:09:40.208Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:09:40.213Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T14:09:40.216Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T14:09:40.221Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:09:40.227Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:19:40.407Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T14:19:40.421Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T14:19:40.439Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:19:40.450Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T14:19:43.856Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T14:19:43.860Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T14:19:43.864Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T14:19:43.868Z [scout] scout-current: No newer stable release is available
+2026-12-23T14:19:43.872Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T14:19:43.876Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T14:19:43.879Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T14:19:43.883Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T14:19:43.897Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T14:19:43.903Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:19:43.907Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T14:19:43.960Z [fixer] fixer-refused: Dependency changed since Scout approved it
+2026-12-23T14:19:43.972Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T14:19:43.979Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:19:43.982Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T14:19:43.997Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T14:19:44.008Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T14:19:44.016Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:19:44.023Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T14:19:44.045Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T14:19:44.057Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T14:19:44.065Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:19:44.069Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T14:19:44.073Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T14:19:44.079Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:19:44.085Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:22:23.475Z [workflow] night-run-stopped: STOP file detected; no new cycle will start
+2026-12-23T14:28:23.926Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T14:28:23.933Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T14:28:23.944Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:28:23.948Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T14:28:26.830Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T14:28:26.847Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T14:28:26.854Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T14:28:26.865Z [scout] scout-current: No newer stable release is available
+2026-12-23T14:28:26.881Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T14:28:26.891Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T14:28:26.901Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T14:28:26.906Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T14:28:26.930Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T14:28:26.948Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:28:26.961Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T14:32:54.633Z [fixer] fixer-refused: npm test failed (npm test exited with status 1); no change was promoted
+2026-12-23T14:32:54.729Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T14:32:54.738Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:32:54.746Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T14:32:54.764Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T14:32:54.775Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T14:32:54.783Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:32:54.791Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T14:32:54.812Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T14:32:54.824Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T14:32:54.832Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:32:54.838Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T14:32:54.846Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T14:32:54.855Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:32:54.866Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:56:19.656Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T14:56:19.664Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T14:56:19.676Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:56:19.681Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T14:56:32.353Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T14:56:32.360Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T14:56:32.370Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T14:56:32.377Z [scout] scout-current: No newer stable release is available
+2026-12-23T14:56:32.383Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T14:56:32.390Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T14:56:32.396Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T14:56:32.403Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T14:56:32.418Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T14:56:32.425Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:56:32.432Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T14:57:06.601Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T14:57:06.614Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T14:57:06.624Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:57:06.628Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T14:57:06.649Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T14:57:06.659Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T14:57:06.666Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:57:06.673Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T14:57:06.695Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T14:57:06.708Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T14:57:06.715Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:57:06.722Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T14:57:06.726Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T14:57:06.735Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T14:57:06.744Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:00:07.573Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T15:00:07.580Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T15:00:07.588Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:00:07.592Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T15:00:31.168Z [workflow] workflow-resumed: Restarted from the latest saved Omega checkpoint
+2026-12-23T15:00:31.220Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T15:00:32.926Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T15:00:32.949Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T15:00:32.963Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T15:00:32.978Z [scout] scout-current: No newer stable release is available
+2026-12-23T15:00:32.990Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T15:00:32.999Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T15:00:33.011Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T15:00:33.015Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T15:00:33.023Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T15:00:33.031Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:00:33.038Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T15:00:59.109Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T15:02:14.122Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T15:02:14.130Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T15:02:14.143Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:02:14.149Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T15:02:14.170Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T15:02:14.183Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T15:02:14.191Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:02:14.199Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T15:02:14.223Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T15:02:14.236Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T15:02:14.246Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:02:14.251Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T15:02:14.258Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T15:02:14.268Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:02:14.278Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:12:14.325Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T15:12:14.335Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T15:12:14.349Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:12:14.359Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T15:12:17.086Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T15:12:17.093Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T15:12:17.100Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T15:12:17.106Z [scout] scout-current: No newer stable release is available
+2026-12-23T15:12:17.115Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T15:12:17.131Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T15:12:17.153Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T15:12:17.161Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T15:12:17.177Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T15:12:17.184Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:12:17.188Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T15:13:37.178Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T15:13:37.193Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T15:13:37.203Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:13:37.209Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T15:13:37.229Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T15:13:37.245Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T15:13:37.256Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:13:37.261Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T15:13:37.287Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T15:13:37.302Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T15:13:37.311Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:13:37.317Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T15:13:37.327Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T15:13:37.337Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:13:37.346Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:23:37.430Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T15:23:37.442Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T15:23:37.455Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:23:37.461Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T15:23:40.416Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T15:23:40.423Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T15:23:40.431Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T15:23:40.438Z [scout] scout-current: No newer stable release is available
+2026-12-23T15:23:40.445Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T15:23:40.452Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T15:23:40.458Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T15:23:40.470Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T15:23:40.490Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T15:23:40.502Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:23:40.508Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T15:24:50.834Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T15:24:50.844Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T15:24:50.851Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:24:50.858Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T15:24:50.875Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T15:24:50.889Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T15:24:50.896Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:24:50.901Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T15:24:50.917Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T15:24:50.928Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T15:24:50.935Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:24:50.944Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T15:24:50.949Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T15:24:50.957Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:24:50.966Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:34:51.042Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T15:34:51.056Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T15:34:51.068Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:34:51.074Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T15:34:54.901Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T15:34:54.907Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T15:34:54.913Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T15:34:54.920Z [scout] scout-current: No newer stable release is available
+2026-12-23T15:34:54.926Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T15:34:54.931Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T15:34:54.936Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T15:34:54.940Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T15:34:54.957Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T15:34:54.965Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:34:54.971Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T15:36:18.747Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T15:36:18.776Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T15:36:18.791Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:36:18.800Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T15:36:18.838Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T15:36:18.856Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T15:36:18.866Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:36:18.874Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T15:36:18.924Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T15:36:18.950Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T15:36:18.965Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:36:18.975Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T15:36:18.980Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T15:36:18.992Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:36:19.008Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:46:19.063Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T15:46:19.076Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T15:46:19.086Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:46:19.091Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T15:46:21.342Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T15:46:21.349Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T15:46:21.357Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T15:46:21.363Z [scout] scout-current: No newer stable release is available
+2026-12-23T15:46:21.369Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T15:46:21.375Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T15:46:21.380Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T15:46:21.385Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T15:46:21.401Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T15:46:21.411Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:46:21.416Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T15:47:19.008Z [fixer] fixer-refused: Tirion did not set the approved target version
+2026-12-23T15:47:19.022Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T15:47:19.032Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:47:19.047Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T15:47:19.088Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T15:47:19.105Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T15:47:19.116Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:47:19.124Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T15:47:19.180Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T15:47:19.206Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T15:47:19.218Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:47:19.229Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T15:47:19.237Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T15:47:19.248Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:47:19.268Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:57:19.335Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T15:57:19.344Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T15:57:19.352Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:57:19.357Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T15:57:21.409Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T15:57:21.415Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T15:57:21.420Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T15:57:21.425Z [scout] scout-current: No newer stable release is available
+2026-12-23T15:57:21.430Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T15:57:21.435Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T15:57:21.440Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T15:57:21.445Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T15:57:21.461Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T15:57:21.468Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:57:21.473Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T15:57:43.679Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T15:57:43.693Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T15:57:43.702Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:57:43.710Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T15:57:43.726Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T15:57:43.739Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T15:57:43.747Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:57:43.753Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T15:57:43.773Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T15:57:43.785Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T15:57:43.792Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:57:43.804Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T15:57:43.818Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T15:57:43.828Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T15:57:43.837Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:03:08.614Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T16:03:08.623Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T16:03:08.634Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:03:08.640Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T16:03:10.215Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T16:03:10.226Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T16:03:10.268Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T16:03:10.274Z [scout] scout-current: No newer stable release is available
+2026-12-23T16:03:10.280Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T16:03:10.286Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T16:03:10.291Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T16:03:10.296Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T16:03:10.311Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T16:03:10.319Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:03:10.325Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T16:04:06.999Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T16:04:07.012Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T16:04:07.022Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:04:07.028Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T16:04:07.049Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T16:04:07.064Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T16:04:07.073Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:04:07.081Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T16:04:07.102Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T16:04:07.115Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T16:04:07.128Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:04:07.138Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T16:04:07.146Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T16:04:07.154Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:04:07.164Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:15:33.071Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T16:15:33.080Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T16:15:33.092Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:15:33.104Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T16:15:37.908Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T16:15:37.916Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T16:15:37.922Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T16:15:37.927Z [scout] scout-current: No newer stable release is available
+2026-12-23T16:15:37.933Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T16:15:37.939Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T16:15:37.944Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T16:15:37.950Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T16:15:37.964Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T16:15:37.972Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:15:37.977Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T16:16:39.469Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T16:16:39.486Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T16:16:39.498Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:16:39.507Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T16:16:39.529Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T16:16:39.545Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T16:16:39.555Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:16:39.562Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T16:16:39.590Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T16:16:39.613Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T16:16:39.629Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:16:39.644Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T16:16:39.652Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T16:16:39.664Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:16:39.675Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:27:35.440Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T16:27:35.449Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T16:27:35.459Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:27:35.465Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T16:27:37.621Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T16:27:37.629Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T16:27:37.635Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T16:27:37.640Z [scout] scout-current: No newer stable release is available
+2026-12-23T16:27:37.646Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T16:27:37.652Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T16:27:37.657Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T16:27:37.663Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T16:27:37.676Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T16:27:37.684Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:27:37.690Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T16:28:51.489Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T16:28:51.505Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T16:28:51.519Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:28:51.526Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T16:28:51.544Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T16:28:51.559Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T16:28:51.568Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:28:51.575Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T16:28:51.599Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T16:28:51.614Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T16:28:51.627Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:28:51.637Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T16:28:51.647Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T16:28:51.654Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:28:51.666Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:30:47.562Z [operator] stop-requested: STOP file created; active work will stop at its next safe point
+2026-12-23T16:37:29.595Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T16:37:29.604Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T16:37:29.614Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:37:29.621Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T16:37:33.133Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T16:37:33.144Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T16:37:33.154Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T16:37:33.162Z [scout] scout-current: No newer stable release is available
+2026-12-23T16:37:33.173Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T16:37:33.180Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T16:37:33.195Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T16:37:33.205Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T16:37:33.223Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T16:37:33.235Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:37:33.244Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T16:38:43.648Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T16:38:43.660Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T16:38:43.668Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:38:43.675Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T16:38:43.694Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T16:38:43.704Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T16:38:43.713Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:38:43.718Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T16:38:43.736Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T16:38:43.749Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T16:38:43.756Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:38:43.763Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T16:38:43.769Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T16:38:43.783Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:38:43.799Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:48:43.826Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T16:48:43.846Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T16:48:43.858Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:48:43.866Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T16:48:47.393Z [scout] scout-approved: Release is 386 days old and has no install scripts
+2026-12-23T16:48:47.400Z [scout] scout-approved: Release is 13 days old and has no install scripts
+2026-12-23T16:48:47.406Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T16:48:47.414Z [scout] scout-current: No newer stable release is available
+2026-12-23T16:48:47.420Z [scout] scout-approved: Release is 75 days old and has no install scripts
+2026-12-23T16:48:47.428Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T16:48:47.435Z [scout] scout-needs-human: Release is younger than 7 days
+2026-12-23T16:48:47.442Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T16:48:47.463Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T16:48:47.474Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:48:47.480Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T16:49:46.345Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T16:49:46.393Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T16:49:46.427Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:49:46.441Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T16:49:46.473Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T16:49:46.496Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T16:49:46.514Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:49:46.525Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T16:49:46.557Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T16:49:46.605Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T16:49:46.624Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:49:46.639Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T16:49:46.657Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T16:49:46.675Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:49:46.696Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:57:11.115Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T16:57:11.127Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T16:57:11.139Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:57:11.149Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T16:57:15.021Z [scout] scout-needs-human: major version change requires review
+2026-12-23T16:57:15.029Z [scout] scout-needs-human: major version change requires review
+2026-12-23T16:57:15.037Z [scout] scout-needs-human: major version change requires review
+2026-12-23T16:57:15.045Z [scout] scout-current: No newer stable release is available
+2026-12-23T16:57:15.052Z [scout] scout-needs-human: major version change requires review
+2026-12-23T16:57:15.059Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T16:57:15.066Z [scout] scout-needs-human: major version change requires review
+2026-12-23T16:57:15.073Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T16:57:15.087Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T16:57:15.097Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:57:15.104Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T16:58:08.208Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T16:58:08.230Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T16:58:08.249Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:58:08.260Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T16:58:08.281Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T16:58:08.294Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T16:58:08.304Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:58:08.312Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T16:58:08.338Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T16:58:08.354Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T16:58:08.365Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:58:08.373Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T16:58:08.379Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T16:58:08.390Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:58:08.398Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:58:54.306Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T16:58:54.315Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T16:58:54.325Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:58:54.332Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T16:58:57.623Z [scout] scout-needs-human: major version change requires review
+2026-12-23T16:58:57.629Z [scout] scout-needs-human: major version change requires review
+2026-12-23T16:58:57.634Z [scout] scout-needs-human: major version change requires review
+2026-12-23T16:58:57.640Z [scout] scout-current: No newer stable release is available
+2026-12-23T16:58:57.646Z [scout] scout-needs-human: major version change requires review
+2026-12-23T16:58:57.653Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T16:58:57.658Z [scout] scout-needs-human: major version change requires review
+2026-12-23T16:58:57.663Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T16:58:57.675Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T16:58:57.682Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:58:57.688Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T16:59:58.138Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T16:59:58.159Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T16:59:58.171Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:59:58.181Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T16:59:58.209Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T16:59:58.224Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T16:59:58.237Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:59:58.245Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T16:59:58.272Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T16:59:58.292Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T16:59:58.306Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:59:58.312Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T16:59:58.320Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T16:59:58.328Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T16:59:58.341Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:09:58.510Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T17:09:58.539Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T17:09:58.552Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:09:58.587Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T17:10:01.603Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:10:01.612Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:10:01.627Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:10:01.644Z [scout] scout-current: No newer stable release is available
+2026-12-23T17:10:01.679Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:10:01.701Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T17:10:01.723Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:10:01.735Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T17:10:01.761Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T17:10:01.826Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:10:01.878Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T17:10:49.349Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T17:10:49.364Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T17:10:49.375Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:10:49.386Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T17:10:49.406Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T17:10:49.422Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T17:10:49.434Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:10:49.440Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T17:10:49.465Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T17:10:49.493Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T17:10:49.517Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:10:49.524Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T17:10:49.533Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T17:10:49.541Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:10:49.551Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:20:49.620Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T17:20:49.639Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T17:20:49.652Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:20:49.660Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T17:20:52.397Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:20:52.407Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:20:52.416Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:20:52.439Z [scout] scout-current: No newer stable release is available
+2026-12-23T17:20:52.463Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:20:52.474Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T17:20:52.486Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:20:52.499Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T17:20:52.528Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T17:20:52.539Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:20:52.549Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T17:22:28.692Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T17:22:28.728Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T17:22:28.742Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:22:28.757Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T17:22:28.790Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T17:22:28.814Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T17:22:28.827Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:22:28.840Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T17:22:28.905Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T17:22:28.972Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T17:22:28.986Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:22:28.993Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T17:22:29.002Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T17:22:29.012Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:22:29.024Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:24:26.901Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T17:24:26.911Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T17:24:26.922Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:24:26.930Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T17:24:29.429Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:24:29.436Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:24:29.442Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:24:29.448Z [scout] scout-current: No newer stable release is available
+2026-12-23T17:24:29.454Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:24:29.460Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T17:24:29.467Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:24:29.474Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T17:24:29.488Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T17:24:29.498Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:24:29.506Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T17:25:37.314Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T17:25:37.349Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T17:25:37.366Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:25:37.380Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T17:25:37.406Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T17:25:37.420Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T17:25:37.431Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:25:37.438Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T17:25:37.466Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T17:25:37.488Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T17:25:37.502Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:25:37.511Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T17:25:37.518Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T17:25:37.558Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:25:37.569Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:35:37.656Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T17:35:37.674Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T17:35:37.693Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:35:37.703Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T17:35:42.080Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:35:42.087Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:35:42.094Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:35:42.101Z [scout] scout-current: No newer stable release is available
+2026-12-23T17:35:42.107Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:35:42.114Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T17:35:42.120Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:35:42.128Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T17:35:42.143Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T17:35:42.152Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:35:42.159Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T17:36:47.568Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T17:36:47.581Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T17:36:47.590Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:36:47.607Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T17:36:47.622Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T17:36:47.633Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T17:36:47.641Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:36:47.647Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T17:36:47.666Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T17:36:47.678Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T17:36:47.692Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:36:47.703Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T17:36:47.714Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T17:36:47.725Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:36:47.737Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:43:18.519Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T17:43:18.539Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T17:43:18.556Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:43:18.563Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T17:43:24.762Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:43:24.789Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:43:24.798Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:43:24.812Z [scout] scout-current: No newer stable release is available
+2026-12-23T17:43:24.824Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:43:24.834Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T17:43:24.840Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:43:24.855Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T17:43:24.876Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T17:43:24.886Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:43:24.893Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T17:44:28.305Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T17:44:28.330Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T17:44:28.339Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:44:28.347Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T17:44:28.370Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T17:44:28.384Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T17:44:28.393Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:44:28.401Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T17:44:28.422Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T17:44:28.438Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T17:44:28.450Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:44:28.458Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T17:44:28.495Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T17:44:28.505Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:44:28.515Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:54:28.851Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T17:54:28.879Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T17:54:28.896Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:54:28.904Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T17:54:32.620Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:54:32.627Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:54:32.634Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:54:32.644Z [scout] scout-current: No newer stable release is available
+2026-12-23T17:54:32.650Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:54:32.657Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T17:54:32.664Z [scout] scout-needs-human: major version change requires review
+2026-12-23T17:54:32.675Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T17:54:32.696Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T17:54:32.707Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:54:32.715Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T17:55:34.603Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T17:55:34.630Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T17:55:34.643Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:55:34.651Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T17:55:34.680Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T17:55:34.710Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T17:55:34.728Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:55:34.736Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T17:55:34.787Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T17:55:34.807Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T17:55:34.820Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:55:34.830Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T17:55:34.849Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T17:55:34.866Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T17:55:34.896Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T18:05:34.981Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T18:05:35.002Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T18:05:35.018Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T18:05:35.033Z [workflow] workflow-step.started: Omega workflow.step.started at scout
+2026-12-23T18:05:36.901Z [scout] scout-needs-human: major version change requires review
+2026-12-23T18:05:36.915Z [scout] scout-needs-human: major version change requires review
+2026-12-23T18:05:36.929Z [scout] scout-needs-human: major version change requires review
+2026-12-23T18:05:36.961Z [scout] scout-current: No newer stable release is available
+2026-12-23T18:05:36.968Z [scout] scout-needs-human: major version change requires review
+2026-12-23T18:05:36.980Z [scout] scout-approved: Release is 265 days old and has no install scripts
+2026-12-23T18:05:36.994Z [scout] scout-needs-human: major version change requires review
+2026-12-23T18:05:37.003Z [scout] scout-completed: Reviewed 7 packages
+2026-12-23T18:05:37.034Z [workflow] workflow-step.finished: Omega workflow.step.finished at scout
+2026-12-23T18:05:37.051Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T18:05:37.065Z [workflow] workflow-step.started: Omega workflow.step.started at fixer
+2026-12-23T18:06:56.052Z [fixer] fixer-refused: Tirion failed (Tirion exited with status 1); no change was promoted
+2026-12-23T18:06:56.074Z [workflow] workflow-step.finished: Omega workflow.step.finished at fixer
+2026-12-23T18:06:56.089Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T18:06:56.103Z [workflow] workflow-step.started: Omega workflow.step.started at gatekeeper
+2026-12-23T18:06:56.129Z [gatekeeper] gatekeeper-refused: Fixer did not produce an update to review
+2026-12-23T18:06:56.153Z [workflow] workflow-step.finished: Omega workflow.step.finished at gatekeeper
+2026-12-23T18:06:56.170Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T18:06:56.194Z [workflow] workflow-step.started: Omega workflow.step.started at reporter
+2026-12-23T18:06:56.258Z [reporter] report-written: Morning report written from the verified receipt chain
+2026-12-23T18:06:56.281Z [workflow] workflow-step.finished: Omega workflow.step.finished at reporter
+2026-12-23T18:06:56.295Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T18:06:56.308Z [workflow] workflow-step.started: Omega workflow.step.started at final
+2026-12-23T18:06:56.322Z [workflow] workflow-step.finished: Omega workflow.step.finished at final
+2026-12-23T18:06:56.339Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T18:06:56.360Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T18:16:56.708Z [workflow] workflow-step.started: Omega workflow.step.started at input
+2026-12-23T18:16:56.767Z [workflow] workflow-step.finished: Omega workflow.step.finished at input
+2026-12-23T18:16:56.813Z [workflow] workflow-checkpointed: Omega checkpoint durably saved
+2026-12-23T18:16:56.826Z [workflow] workflow-step.started: Omega workflow.step.started at scout

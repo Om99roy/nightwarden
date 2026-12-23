@@ -1,0 +1,437 @@
+# Nightwarden morning report — 2026-12-23
+
+## Done
+- No dependency update or pull request completed.
+
+## Refused and why
+- gatekeeper: Fixer did not produce an update to review
+- gatekeeper: Fixer did not produce an update to review
+- gatekeeper: Fixer did not produce an update to review
+- gatekeeper: Fixer did not produce an update to review
+- gatekeeper: Fixer did not produce an update to review
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Dependency changed since Scout approved it
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Dependency changed since Scout approved it
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Dependency changed since Scout approved it
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Dependency changed since Scout approved it
+- gatekeeper: Fixer did not produce an update to review
+- fixer: npm test failed (npm test exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion did not set the approved target version
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+- fixer: Tirion failed (Tirion exited with status 1); no change was promoted
+- gatekeeper: Fixer did not produce an update to review
+
+## Needs you
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- scout: Release publish date is missing or invalid
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: Release is younger than 7 days
+- scout: Release is younger than 7 days
+- gatekeeper: Fixer did not produce an update to review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- gatekeeper: Fixer did not produce an update to review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- gatekeeper: Fixer did not produce an update to review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- gatekeeper: Fixer did not produce an update to review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- gatekeeper: Fixer did not produce an update to review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- gatekeeper: Fixer did not produce an update to review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- gatekeeper: Fixer did not produce an update to review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- gatekeeper: Fixer did not produce an update to review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- gatekeeper: Fixer did not produce an update to review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- scout: major version change requires review
+- gatekeeper: Fixer did not produce an update to review
+
+## Crash/resume events
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Restarted from the latest saved Omega checkpoint
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
+- workflow: Omega checkpoint durably saved
