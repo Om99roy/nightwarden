@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { scoutDependencies } from '../src/agents/scout.js';
-import { fixApprovedPackage, type FixerAdapters } from '../src/agents/fixer.js';
+import { ensureCleanWorktree, fixApprovedPackage, type FixerAdapters } from '../src/agents/fixer.js';
 import { gatekeeperReview } from '../src/agents/gatekeeper.js';
 import { formatMorningReport, writeMorningReport } from '../src/agents/reporter.js';
 import type { FixerHandoff, PackageCandidate, ScoutHandoff } from '../src/agents/contracts.js';
@@ -102,7 +104,7 @@ describe('Fixer isolation', () => {
     const adapters: FixerAdapters = {
       async ensureWorktree(path) {
         await mkdir(join(path, 'target-repo'), { recursive: true });
-        await writeFile(join(path, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '1.0.0', stable: '2.0.0', alpha: '1.0.0', zebra: '1.0.0' } }));
+        await writeFile(join(path, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '^1.0.0', stable: '2.0.0', alpha: '1.0.0', zebra: '1.0.0' } }));
       },
       async runTirion(_prompt, cwd, environment) {
         assert.equal(environment.GITHUB_TOKEN, undefined);
@@ -110,7 +112,7 @@ describe('Fixer isolation', () => {
         assert.equal(environment.PATH?.includes(root), false);
         const expectedPath = process.platform === 'win32' ? 'C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Windows\\System32;C:\\Windows' : '/usr/local/bin:/usr/bin:/bin';
         assert.equal(environment.PATH, expectedPath);
-        await writeFile(join(cwd, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '1.1.0', stable: '2.0.0', alpha: '1.0.0', zebra: '1.0.0' } }));
+        await writeFile(join(cwd, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '~1.1.0', stable: '2.0.0', alpha: '1.0.0', zebra: '1.0.0' } }));
       },
       async install() {}, async test() {}, async changedPaths() { return ['target-repo/package.json', 'target-repo/package-lock.json']; }
     };
@@ -120,6 +122,9 @@ describe('Fixer isolation', () => {
       assert.equal(result.testsPassed, true);
       assert.equal(result.changedPaths.length, 2);
       assert.deepEqual(result.updatedDependencyNames, ['alpha', 'safe-lib', 'stable', 'zebra']);
+      const nextCycle = await fixApprovedPackage(root, 'cycle-1b', approved, ['safe-lib', 'stable', 'alpha', 'zebra'], adapters);
+      assert.equal(nextCycle.status, 'updated');
+      assert.notEqual(nextCycle.worktreePath, result.worktreePath);
     } finally {
       if (oldToken === undefined) delete process.env.GITHUB_TOKEN;
       else process.env.GITHUB_TOKEN = oldToken;
@@ -141,15 +146,40 @@ describe('Fixer isolation', () => {
       async ensureWorktree(path) { await mkdir(join(path, 'target-repo'), { recursive: true }); await writeFile(join(path, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '0.9.0' } })); },
       async runTirion() {}, async install() {}, async test() {}, async changedPaths() { return []; }
     };
-    assert.equal((await fixApprovedPackage(root, 'cycle-3', approved, ['safe-lib'], staleAdapters)).status, 'refused');
+    const mismatch = await fixApprovedPackage(root, 'cycle-3', approved, ['safe-lib'], staleAdapters);
+    assert.equal(mismatch.status, 'refused');
+    assert.match(mismatch.reason, /Dependency changed since Scout approved it/);
     const failingAdapters: FixerAdapters = { ...staleAdapters, async ensureWorktree(path) { await mkdir(join(path, 'target-repo'), { recursive: true }); await writeFile(join(path, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '1.0.0' } })); }, async runTirion() { throw new Error('not copied to receipt'); } };
-    assert.equal((await fixApprovedPackage(root, 'cycle-4', approved, ['safe-lib'], failingAdapters)).status, 'refused');
+    const failed = await fixApprovedPackage(root, 'cycle-4', approved, ['safe-lib'], failingAdapters);
+    assert.equal(failed.status, 'refused');
+    assert.match(failed.reason, /Tirion failed \(Error\)/);
+    assert.doesNotMatch(failed.reason, /not copied to receipt/);
     const stoppedAdapters: FixerAdapters = {
       async ensureWorktree(path) { await mkdir(join(path, 'target-repo'), { recursive: true }); await writeFile(join(path, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '1.0.0' } })); },
       async runTirion(_prompt, cwd) { await writeFile(join(cwd, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '1.1.0' } })); },
       async install() { await writeFile(join(root, 'STOP'), 'stop'); }, async test() { throw new Error('test must not run after STOP'); }, async changedPaths() { return []; }
     };
     assert.equal((await fixApprovedPackage(root, 'cycle-5', approved, ['safe-lib'], stoppedAdapters)).status, 'stopped');
+  }));
+
+  it('resets a reused worktree to the current repo commit and removes stale files', async () => withTemp(async (root) => {
+    const manifestPath = join(root, 'target-repo', 'package.json');
+    const originalManifest = JSON.stringify({ dependencies: { 'safe-lib': '^1.0.0' } });
+    await mkdir(join(root, 'target-repo'), { recursive: true });
+    await writeFile(manifestPath, originalManifest);
+    execFileSync('git', ['init', '--quiet'], { cwd: root, stdio: 'ignore' });
+    execFileSync('git', ['config', 'user.name', 'Nightwarden Test'], { cwd: root, stdio: 'ignore' });
+    execFileSync('git', ['config', 'user.email', 'nightwarden-test@example.invalid'], { cwd: root, stdio: 'ignore' });
+    execFileSync('git', ['add', 'target-repo/package.json'], { cwd: root, stdio: 'ignore' });
+    execFileSync('git', ['commit', '--quiet', '-m', 'baseline'], { cwd: root, stdio: 'ignore' });
+    const worktree = join(root, 'worktrees', 'test-cycle');
+    ensureCleanWorktree(worktree, root);
+    await writeFile(join(worktree, 'target-repo', 'package.json'), JSON.stringify({ dependencies: { 'safe-lib': '9.9.9' } }));
+    const staleFile = join(worktree, 'stale-leftover.txt');
+    await writeFile(staleFile, 'must be removed');
+    ensureCleanWorktree(worktree, root);
+    assert.equal(await readFile(join(worktree, 'target-repo', 'package.json'), 'utf8'), originalManifest);
+    assert.equal(existsSync(staleFile), false);
   }));
 });
 
